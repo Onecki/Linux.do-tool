@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux.do 浏览器会话（CloakBrowser）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=/bin/bash -lc 'AUTH_FILE=/var/lib/linuxdo-reader/xvfb.auth; install -d -o linuxdo-browser -g linuxdo-browser /var/lib/linuxdo-reader/browser-profile /var/lib/linuxdo-reader/cloakbrowser-cache /var/lib/linuxdo-reader/.cache /var/lib/linuxdo-reader/.config /var/lib/linuxdo-reader/crashpad; install -d -o linuxdo-browser -g linuxdo-browser -m 0700 /run/linuxdo-browser; touch "$AUTH_FILE"; xauth -f "$AUTH_FILE" remove __LOGIN_HELPER_DISPLAY__ >/dev/null 2>&1 || true; xauth -f "$AUTH_FILE" add __LOGIN_HELPER_DISPLAY__ . "$(mcookie)"; chown linuxdo-browser:linuxdo-browser "$AUTH_FILE"; chmod 0640 "$AUTH_FILE"; Xvfb __LOGIN_HELPER_DISPLAY__ -auth "$AUTH_FILE" -screen 0 1366x900x24 -nolisten tcp & xvfb_pid=$!; openbox >/tmp/linuxdo-openbox.log 2>&1 & openbox_pid=$!; trap "kill $xvfb_pid $openbox_pid" EXIT; export DISPLAY=__LOGIN_HELPER_DISPLAY__; export XAUTHORITY="$AUTH_FILE"; exec __PYTHON__ -m linuxdo_reader browser'
+Restart=always
+RestartSec=10
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

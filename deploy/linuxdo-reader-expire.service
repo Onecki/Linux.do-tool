@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux.do 草稿过期清理（Python 版）
+
+[Service]
+Type=oneshot
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=__PYTHON__ -m linuxdo_reader expire
+MemoryMax=512M
+

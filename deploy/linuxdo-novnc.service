@@ -1,0 +1,13 @@
+[Unit]
+Description=Linux.do noVNC 服务
+After=network-online.target linuxdo-vnc.service
+Wants=network-online.target linuxdo-vnc.service
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc 127.0.0.1:__LOGIN_HELPER_WEB_PORT__ localhost:__LOGIN_HELPER_VNC_PORT__
+Restart=always
+RestartSec=10
+

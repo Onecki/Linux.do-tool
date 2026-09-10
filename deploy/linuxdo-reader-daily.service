@@ -1,0 +1,14 @@
+[Unit]
+Description=Linux.do 每日任务（Python 版）
+After=linuxdo-browser.service
+Wants=linuxdo-browser.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=__APP_DIR__/.env
+ExecStartPre=/bin/systemctl restart linuxdo-browser.service
+ExecStartPre=/bin/sleep 8
+ExecStart=__PYTHON__ -m linuxdo_reader daily
+MemoryMax=1024M

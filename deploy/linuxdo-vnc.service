@@ -1,0 +1,12 @@
+[Unit]
+Description=Linux.do VNC 服务
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=/usr/bin/x11vnc -auth /var/lib/linuxdo-reader/xvfb.auth -display __LOGIN_HELPER_DISPLAY__ -rfbport __LOGIN_HELPER_VNC_PORT__ -rfbauth /root/.vnc/linuxdo-login.pass -forever -shared -localhost -noxdamage
+Restart=always
+RestartSec=10

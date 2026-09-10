@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux.do 自动阅读助手（Python 版）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=__APP_DIR__/.env
+ExecStart=__PYTHON__ -m linuxdo_reader serve
+Restart=on-failure
+RestartSec=10
+MemoryMax=1536M
+
+[Install]
+WantedBy=multi-user.target
